@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # Device
-export FOX_BRANCH="fox_9.0"
-export DT_LINK="https://gitlab.com/OrangeFox/device/beryllium.git -b fox_9.0"
+export FOX_BRANCH="fox_12.1"
+export DT_LINK="https://github.com/twrpdtgen/android_device_samsung_m14x.git -b fox_12.1"
 
-export DEVICE="beryllium"
-export OEM="xiaomi"
+export DEVICE="m14x"
+export OEM="samsung"
 
 # Build Target
 ## "recoveryimage" - for A-Only Devices without using Vendor Boot
@@ -31,6 +31,6 @@ export OF_USE_LATEST_MAGISK=true
 # Not Recommended to Change
 export SYNC_PATH="$HOME/work" # Full (absolute) path.
 export USE_CCACHE=1
-export CCACHE_SIZE="50G"
+export CCACHE_SIZE="15G"
 export CCACHE_DIR="$HOME/work/.ccache"
 export J_VAL=16
