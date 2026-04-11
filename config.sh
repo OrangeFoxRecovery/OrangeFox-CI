@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # Device
-export FOX_BRANCH="fox_9.0"
-export DT_LINK="https://gitlab.com/OrangeFox/device/beryllium.git -b fox_9.0"
+export FOX_BRANCH="fox_11.0"
+export DT_LINK="https://gitlab.com/AirysDark/android_device_samsung_gts4lvwifi.gitt -b fox_11.0"
 
-export DEVICE="beryllium"
-export OEM="xiaomi"
+export DEVICE="gts4lvwifiq"
+export OEM="samsung"
 
 # Build Target
 ## "recoveryimage" - for A-Only Devices without using Vendor Boot
@@ -22,15 +22,16 @@ DEPS=(
 )
 
 # Extra Command
-export EXTRA_CMD="export OF_MAINTAINER=Sushrut1101"
+export EXTRA_CMD="export OF_MAINTAINER=AirysDark"
 
+export OF_MAINTAINER="AirysDark"
 # Magisk
 ## Use the Latest Release of Magisk for the OrangeFox addon
 export OF_USE_LATEST_MAGISK=true
-
+  
 # Not Recommended to Change
-export SYNC_PATH="$HOME/work" # Full (absolute) path.
+export SYNC_PATH="$HOME/work"            # Absolute path for workspace
 export USE_CCACHE=1
 export CCACHE_SIZE="50G"
-export CCACHE_DIR="$HOME/work/.ccache"
+export CCACHE_DIR="$SYNC_PATH/.ccache" 
 export J_VAL=16
