@@ -1,34 +1,37 @@
 #!/bin/bash
-# =========================================================
-# OrangeFox Config - Samsung T720 Wi-Fi (Android 11)
-# =========================================================
 
-# Device Info
-DEVICE=gts4lvwifiq         # T720 Android 11 device tree
-OEM=samsung
-FOX_BRANCH=fox_11.0        # OrangeFox branch for Android 11
+# Device
+export FOX_BRANCH="fox_11.0"
+export DT_LINK="https://gitlab.com/AirysDark/android_device_samsung_gts4lvwifi.gitt -b fox_11.0"
 
-# Device Tree URL
-DT_LINK="https://gitlab.com/AirysDark/android_device_samsung_gts4lvwifi.git"
+export DEVICE="gts4lvwifiq"
+export OEM="samsung"
 
 # Build Target
-TARGET=recoveryimage       # Standard A-only recovery partition
-OUTPUT="OrangeFox*.zip"
+## "recoveryimage" - for A-Only Devices without using Vendor Boot
+## "bootimage" - for A/B devices without recovery partition (and without vendor boot)
+## "vendorbootimage" - for devices Using vendor boot for the recovery ramdisk (Usually for devices shipped with Android 12 or higher)
+export TARGET="recoveryimage"
 
-# Dependencies (optional)
+export OUTPUT="OrangeFox*.zip"
+
+# Additional Dependencies (eg: Kernel Source)
+# Format: "repo dest"
 DEPS=(
     "https://github.com/OrangeFoxRecovery/Avatar.git misc"
 )
 
-# Maintainer
-OF_MAINTAINER="AirysDark"
+# Extra Command
+export EXTRA_CMD="export OF_MAINTAINER=AirysDark"
 
+export OF_MAINTAINER="AirysDark"
 # Magisk
-OF_USE_LATEST_MAGISK=true
-
-# Build Paths / Ccache
-SYNC_PATH="$HOME/work"
-USE_CCACHE=1
-CCACHE_SIZE="50G"
-CCACHE_DIR="$SYNC_PATH/.ccache"
-J_VAL=16                   # Number of parallel jobs
+## Use the Latest Release of Magisk for the OrangeFox addon
+export OF_USE_LATEST_MAGISK=true
+  
+# Not Recommended to Change
+export SYNC_PATH="$HOME/work"            # Absolute path for workspace
+export USE_CCACHE=1
+export CCACHE_SIZE="50G"
+export CCACHE_DIR="$SYNC_PATH/.ccache" 
+export J_VAL=16
